@@ -104,7 +104,7 @@ EXPERTISE = "".join(f'<li><a class="link-u" href="{h}">{t}</a></li>' for t, h in
 
 
 def footer():
-    nav = "".join(f'<li><a class="link-u" href="{h}">{t}</a></li>' for t, h in NAV) 
+    nav = "".join(f'<li><a class="link-u" href="{h}">{t}</a></li>' for t, h in NAV + [("FAQ", "faq.html")])
     careers = esc((D.get("careers") or {}).get("form") or "careers.html")
     return f"""
       <section class="s t-stone foot-cta" data-theme="dark">
@@ -204,6 +204,35 @@ def contact_parts():
     <div data-reveal><h2>Studio</h2><p><a class="link-u" href="{esc(C["maps"])}" target="_blank" rel="noopener">{esc(C["address"])}</a></p></div>
     <div data-reveal><h2>Partner Offices</h2><p class="small">{" · ".join(esc(o) for o in D["offices"])}</p></div>
     <div data-reveal><h2>Follow</h2><p><a class="link-u" href="{esc(C["instagram"])}">Instagram</a> &nbsp; <a class="link-u" href="{esc(C["linkedin"])}">LinkedIn</a></p></div>"""}
+
+
+def faq_slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def faq_parts():
+    """faq.html: topic filters and the question list. faq.js only adds behaviour to this markup."""
+    groups = D["faq"]
+    tabs = (f'<button type="button" class="on" data-topic="all" aria-pressed="true">All<sup>{sum(len(g["items"]) for g in groups)}</sup></button>'
+            + "".join(f'<button type="button" data-topic="{faq_slug(g["group"])}" aria-pressed="false">{esc(g["group"])}<sup>{len(g["items"])}</sup></button>'
+                      for g in groups))
+    plus = '<span class="faq__ic" aria-hidden="true"></span>'
+    out, n = [], 0
+    for g in groups:
+        items = []
+        for it in g["items"]:
+            n += 1
+            links = "".join(f'<a class="link-u" href="{esc(l["href"])}">{esc(l["text"])}<span class="arr">{ARROW}</span></a>' for l in it.get("links", []))
+            items.append(f"""
+          <details class="faq__item" id="{esc(it["id"])}">
+            <summary><span class="faq__n">{n:02d}</span><span class="faq__q">{esc(it["q"])}</span>{plus}</summary>
+            <div class="faq__a"><div><p>{esc(it["a"])}</p>{f'<p class="faq__links">{links}</p>' if links else ""}</div></div>
+          </details>""")
+        out.append(f"""
+        <section class="faq__group" data-topic="{faq_slug(g["group"])}" data-reveal>
+          <h2 class="faq__gname">{esc(g["group"])}</h2>{"".join(items)}
+        </section>""")
+    return {"faqTabs": tabs, "faqList": "".join(out)}
 
 
 FAQ = [
@@ -445,6 +474,15 @@ PAGES = {
     "careers.html": (careers_parts, ld(org(), page_ld("careers.html", "Careers at Apostrophe Communications"))),
     "contact.html": (contact_parts, ld(org(), page_ld("contact.html", "Contact Apostrophe Communications", "ContactPage"))),
     "project.html": (lambda: {}, None),
+    "faq.html": (faq_parts, ld(
+        org(),
+        {"@type": "FAQPage", "@id": BASE + "faq.html#faq",
+         "mainEntity": [{"@type": "Question", "name": it["q"], "url": BASE + "faq.html#" + it["id"],
+                         "acceptedAnswer": {"@type": "Answer", "text": it["a"]}} for g in D["faq"] for it in g["items"]]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": "FAQ", "item": BASE + "faq.html"}]},
+        page_ld("faq.html", "Frequently Asked Questions"))),
     "luxury-pr-agency-india.html": (luxury_parts, ld(
         org(),
         {"@type": "Service", "@id": BASE + "luxury-pr-agency-india.html#service",
@@ -625,8 +663,7 @@ for p in D["projects"]:
     url = BASE + path
     cat = next((c["name"] for c in D["categories"] if c["id"] == p["category"]), "")
     title = f'{p["title"]} PR Case Study | Apostrophe Communications'
-    desc = (f'{p["title"]}: {p["subtitle"]}. {", ".join(p["tags"])} by Apostrophe Communications, '
-            f'an award-winning PR agency in New Delhi, India.')
+    desc = f'{p["title"]}: {p["subtitle"]}. A case study by Apostrophe Communications, an award-winning PR agency in New Delhi.'
     image = BASE + p["image"]
     html = TEMPLATE
     html = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", html, count=1)
@@ -693,10 +730,13 @@ lines = [
     f"- [Projects]({BASE}projects.html): case studies and clients by sector",
     f"- [Contact]({BASE}contact.html): brand enquiries and creator sign-up",
     f"- [Careers]({BASE}careers.html): open roles",
+    f"- [FAQ]({BASE}faq.html): answers about services, clients, costs, creators and careers",
     f"- [Luxury PR]({BASE}luxury-pr-agency-india.html): PR for luxury watch, jewellery, couture, fashion and design brands in India",
     f"- [Restaurant & Hospitality PR]({BASE}hospitality-pr-agency-delhi.html): food, beverage and hospitality PR in Delhi and across India",
     *[f"- [{sp['crumb']}]({BASE}{pth}): {sp['service'][0].lower() + sp['service'][1:]}" for pth, sp in SECTORS.items()],
     "",
+    "## Frequently asked questions",
+    *[f"Q: {it['q']}\nA: {it['a']}\n" for g in D["faq"] for it in g["items"]],
     "## Case studies",
 ]
 for p in D["projects"]:

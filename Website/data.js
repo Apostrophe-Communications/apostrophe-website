@@ -3467,5 +3467,231 @@ window.APOS = {
    "Graphic Design",
    "Internships"
   ]
- }
+ },
+ "faq": [
+  {
+   "group": "About Apostrophe",
+   "items": [
+    {
+     "id": "what-we-do",
+     "q": "What does Apostrophe Communications do?",
+     "a": "We are an award-winning PR and integrated communications agency based in New Delhi. We help luxury, fashion, lifestyle, beauty, interiors and hospitality brands get talked about by the right people, through media relations, influencer and creator partnerships, celebrity associations, launches and events, brand collaborations, and crisis and reputation management.",
+     "links": [
+      {
+       "text": "About us",
+       "href": "about.html"
+      }
+     ]
+    },
+    {
+     "id": "where",
+     "q": "Where are you based?",
+     "a": "Our studio is at 67, Lower Ground Floor, Hemkunt Colony, Greater Kailash 1, New Delhi. We have partner offices in Mumbai, Bangalore, Hyderabad and Chennai, a network of 90+ affiliates across India, and we have run campaigns in 18+ cities.",
+     "links": [
+      {
+       "text": "Get directions",
+       "href": "contact.html"
+      }
+     ]
+    },
+    {
+     "id": "clients",
+     "q": "Which brands have you worked with?",
+     "a": "Since 2017 we have partnered with 250+ premium Indian and global brands, including BVLGARI, Chopard, Omega, Rado, Tiffany & Co., Tarun Tahiliani, TASVA, JJ Valaya, Abraham & Thakore, Bath & Body Works, Paul Smith, Bally, Lladró and Superdry.",
+     "links": [
+      {
+       "text": "See our case studies",
+       "href": "projects.html"
+      }
+     ]
+    },
+    {
+     "id": "awards",
+     "q": "Has your work won awards?",
+     "a": "Yes. Our TASVA × Aditya Birla Group campaign won Gold for Best Campaign in Fashion & Lifestyle at AFAQs Communicon 2025. We were named Rising PR Consultancy of the Year at the BW Excel Awards 2025, won Silver for Best Fashion, Beauty & Lifestyle Campaign at ET Kaleido 2024, and were incubated at NSRCEL, IIM Bangalore.",
+     "links": [
+      {
+       "text": "Read the TASVA case study",
+       "href": "tasva-case-study.html"
+      }
+     ]
+    },
+    {
+     "id": "team",
+     "q": "Who leads Apostrophe?",
+     "a": "Apostrophe was founded in 2017 by Kritika Lalchandani, our Founder and CEO, who brings 17+ years in the luxury and lifestyle industry. She is an E4M Emerging Entrepreneur of the Year (2025) and a BW PR 40 Under 40 (2024). She leads alongside Nidhi Gupta, Director of Operations and Growth, and Sapna Gaur, Associate Director and an E4M 30 Under 30 honouree.",
+     "links": [
+      {
+       "text": "Meet the team",
+       "href": "about.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Services",
+   "items": [
+    {
+     "id": "services",
+     "q": "What services do you offer?",
+     "a": "Brand strategy, traditional and new age PR, influencer and creator partnerships, UGC creator partnerships, PR seeding campaigns, celebrity associations, brand collaborations, sponsorships, IP curation, event curation and management, and crisis and reputation management. Most brands use a mix, planned as one integrated programme."
+    },
+    {
+     "id": "sectors",
+     "q": "Which industries do you specialise in?",
+     "a": "Luxury and luxury retail, fashion and couture, interiors and design, restaurants and hospitality, and alcobev. We also work across beauty, lifestyle and D2C.",
+     "links": [
+      {
+       "text": "Luxury PR",
+       "href": "luxury-pr-agency-india.html"
+      },
+      {
+       "text": "Fashion PR",
+       "href": "fashion-pr-agency-india.html"
+      },
+      {
+       "text": "Interiors PR",
+       "href": "interiors-pr-agency-india.html"
+      },
+      {
+       "text": "Hospitality PR",
+       "href": "hospitality-pr-agency-delhi.html"
+      },
+      {
+       "text": "Alcobev PR",
+       "href": "alcobev-pr-agency-india.html"
+      }
+     ]
+    },
+    {
+     "id": "influencers",
+     "q": "Do you run influencer and creator campaigns?",
+     "a": "Yes. We plan creator programmes, UGC and PR seeding with creators of every size, from nano creators to celebrities, and match them to the brand rather than to follower counts alone. For BeeYoung, a programme built on culture, collaborations and creators generated 1.8M+ views and 27,000+ shares.",
+     "links": [
+      {
+       "text": "Read the BeeYoung case study",
+       "href": "beeyoung-case-study.html"
+      }
+     ]
+    },
+    {
+     "id": "events",
+     "q": "Can you manage launches and events?",
+     "a": "Yes. We plan and run store openings, collection launches, media previews, private client evenings and design and fashion week moments. For the Bath & Body Works Disney Collection, the launch drove 21% of launch-day sales at DLF Promenade.",
+     "links": [
+      {
+       "text": "Read the Bath & Body Works case study",
+       "href": "bath-body-works-case-study.html"
+      }
+     ]
+    },
+    {
+     "id": "celebrities",
+     "q": "Do you work with celebrities?",
+     "a": "Yes. Celebrity associations, appearances and celebrity dressing are part of our work for fashion, luxury and lifestyle brands, always chosen to fit the brand's audience and positioning."
+    },
+    {
+     "id": "crisis",
+     "q": "Do you handle crisis and reputation management?",
+     "a": "Yes. We help brands prepare for sensitive moments, respond to them quickly and with one clear voice, and protect their reputation with media and the wider public."
+    }
+   ]
+  },
+  {
+   "group": "Working With Us",
+   "items": [
+    {
+     "id": "start",
+     "q": "How do I start working with Apostrophe?",
+     "a": "Send us a note through the contact page or email connect@apostrophecommunications.com. Tell us about your brand, what you are planning and your timelines. We usually reply within two working days.",
+     "links": [
+      {
+       "text": "Contact us",
+       "href": "contact.html"
+      }
+     ]
+    },
+    {
+     "id": "cost",
+     "q": "How much does PR cost?",
+     "a": "It depends on what you need: the scope, the cities, the timelines and the mix of PR, creators and events. After a first conversation we share a proposal shaped around your brief."
+    },
+    {
+     "id": "project-or-retainer",
+     "q": "Do you take on one-off projects as well as ongoing mandates?",
+     "a": "Yes. Some brands work with us on a single launch, event or campaign, while others partner with us on an ongoing basis. We will recommend what suits your goals."
+    },
+    {
+     "id": "when",
+     "q": "When should we bring a PR agency in?",
+     "a": "As early as you can. Bringing us in while a launch, collection or opening is still taking shape leaves time to plan media, creators and events together, so the moment builds momentum instead of starting cold."
+    },
+    {
+     "id": "outside-delhi",
+     "q": "Do you work with brands outside Delhi, or international brands?",
+     "a": "Yes. With partner offices in Mumbai, Bangalore, Hyderabad and Chennai, we run work across India, from luxury activations in Ludhiana to fashion moments in Hyderabad. Many of our clients are global houses building their presence in India."
+    },
+    {
+     "id": "results",
+     "q": "How do you measure results?",
+     "a": "We agree what success looks like at the start and report against it: coverage and reach, creator views and engagement, footfall and sales where they can be tracked. For Mrunalini Rao's tenth anniversary showcase, our programme delivered 13M+ reach and ₹9.6M+ in PR value.",
+     "links": [
+      {
+       "text": "Read the Mrunalini Rao case study",
+       "href": "mrunalini-rao-case-study.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Creators",
+   "items": [
+    {
+     "id": "creators-join",
+     "q": "I'm a creator. How do I work with Apostrophe?",
+     "a": "Join our creator list through the Creators tab on the contact page. Share your Instagram, niche and city, and we will reach out when a brand collaboration fits.",
+     "links": [
+      {
+       "text": "Join the creator list",
+       "href": "contact.html#creators"
+      }
+     ]
+    },
+    {
+     "id": "creators-size",
+     "q": "Do you work with smaller creators?",
+     "a": "Yes. We work with creators of every size, including those with under 10K followers. A strong niche and a genuine connection with your audience matter more to us than numbers alone."
+    }
+   ]
+  },
+  {
+   "group": "Careers",
+   "items": [
+    {
+     "id": "hiring",
+     "q": "Are you hiring?",
+     "a": "We hire throughout the year across public relations, influencer marketing, social media and content, events, client servicing, business development and graphic design, from interns to senior leads, in Delhi and our partner offices.",
+     "links": [
+      {
+       "text": "See open roles",
+       "href": "careers.html"
+      }
+     ]
+    },
+    {
+     "id": "internships",
+     "q": "Do you offer internships?",
+     "a": "Yes. Apply through our careers form with your CV and the teams you are interested in. Responsibility comes early here, and interns learn across media relations, creators, events and strategy.",
+     "links": [
+      {
+       "text": "Apply now",
+       "href": "careers.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 };
